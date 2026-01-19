@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joice Hielman Abbrori | Portofolio</title>
+    <!-- Font Premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --surface: #0f0f0f;
+            --border: rgba(255, 255, 255, 0.06);
+            --accent: #6366f1;
+            --text-main: #f4f4f5;
+            --text-dim: #71717a;
+            --adv: #10b981;
+            --int: #3b82f6;
+            --beg: #52525b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background: var(--bg); 
+            color: var(--text-main); 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            padding: 1.5rem 0;
+            transition: 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+        }
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+        .nav-links { display: flex; gap: 3rem; }
+        .nav-links a { 
+            text-decoration: none; color: var(--text-dim); 
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--text-main); }
+
+        /* Hero */
+        .hero { height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero::before {
+            content: ''; position: absolute; top: 20%; left: 10%; width: 300px; height: 300px;
+            background: var(--accent); filter: blur(150px); opacity: 0.1; z-index: -1;
+        }
+        h1 { font-size: clamp(3rem, 10vw, 5.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; margin: 1.5rem 0; }
+        .hero-sub { color: var(--text-dim); font-size: 1.2rem; max-width: 600px; line-height: 1.6; }
+
+        /* Bio Section */
+        .bio-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 6rem; padding: 8rem 0; align-items: center; }
+        .img-wrap { position: relative; border-radius: 2rem; overflow: hidden; background: var(--surface); border: 1px solid var(--border); }
+        .img-wrap img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: 0.5s ease; }
+        .img-wrap:hover img { filter: grayscale(0); transform: scale(1.05); }
+
+        /* Technical Specs Grid */
+        .specs { padding: 6rem 0 10rem; }
+        .specs-title { margin-bottom: 4rem; }
+        .specs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; }
+        
+        .card { 
+            background: var(--surface); border: 1px solid var(--border); 
+            padding: 2.5rem; border-radius: 2rem; 
+            transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-8px); }
+        .card-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem; color: var(--accent); }
+        
+        .row { margin-bottom: 1.5rem; }
+        .row-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+        .skill-name { font-weight: 600; font-size: 0.9rem; }
+        .skill-lvl { font-size: 0.6rem; padding: 0.2rem 0.5rem; border-radius: 4px; background: rgba(255,255,255,0.05); color: var(--text-dim); }
+        
+        .bar-bg { height: 2px; background: rgba(255,255,255,0.03); border-radius: 2px; position: relative; overflow: hidden; }
+        .bar-fill { height: 100%; position: absolute; left: 0; top: 0; border-radius: 2px; transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        .fill-adv { background: var(--adv); }
+        .fill-int { background: var(--int); }
+        .fill-beg { background: var(--beg); }
+
+        /* Footer */
+        footer { padding: 8rem 0 5rem; text-align: center; border-top: 1px solid var(--border); }
+        .btn-mail { 
+            display: inline-block; background: var(--text-main); color: var(--bg); 
+            padding: 1.2rem 3.5rem; border-radius: 100px; font-weight: 800; 
+            text-decoration: none; transition: 0.3s; margin: 2rem 0;
+        }
+        .btn-mail:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(255,255,255,0.1); }
+        .socials { display: flex; justify-content: center; gap: 2.5rem; margin-top: 3rem; }
+        .socials a { color: var(--text-dim); text-decoration: none; font-size: 0.8rem; font-weight: 600; transition: 0.3s; }
+        .socials a:hover { color: var(--text-main); }
+
+        @media (max-width: 850px) {
+            .bio-grid { grid-template-columns: 1fr; gap: 4rem; }
+            h1 { font-size: 3.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav id="navbar">
+    <div class="container nav-flex">
+        <div class="logo mono" style="font-weight: 800; letter-spacing: 0.3em;">JOICE.DEV</div>
+        <div class="nav-links">
+            <a href="#about">BIO</a>
+            <a href="#specs">TECHNICAL SPECS</a>
+            <a href="#contact">KONTAK</a>
+        </div>
+        <a href="https://github.com/jojixyz666" target="_blank" style="color: white; opacity: 0.6;"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+    </div>
+</nav>
+
+<section class="hero container">
+    <div>
+        <span class="mono" style="color: var(--accent);">Backend & Security Engineer</span>
+        <h1>Stability through <br><span style="color: var(--text-dim);">Clean Logic.</span></h1>
+        <p class="hero-sub">Mahasiswa Teknik Informatika yang berfokus pada pengembangan backend yang tangguh, efisiensi database, dan lapisan keamanan proaktif.</p>
+    </div>
+</section>
+
+<div class="container">
+    <section id="about" class="bio-grid">
+        <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=800" alt="Joice Hielman Abbrori">
+        </div>
+        <div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 2rem; font-weight: 800;">Joice Hielman Abbrori</h2>
+            <p style="color: var(--text-dim); font-size: 1.15rem; line-height: 1.8; margin-bottom: 2.5rem;">
+                Sebagai "Mahasiswa TI", saya memandang kode bukan hanya sebagai baris instruksi, melainkan sebagai arsitektur yang harus stabil dan aman. Dengan spesialisasi mendalam di ekosistem Laravel dan PHP, saya terus memperluas wawasan ke bidang keamanan siber dan teknologi masa depan.
+            </p>
+            <div style="padding: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 1.5rem;">
+                <p class="mono" style="color: var(--accent); margin-bottom: 0.5rem;">Fokus Keamanan</p>
+                <p style="font-weight: 600;">Level: Beginner to Intermediate</p>
+                <p style="color: var(--text-dim); font-size: 0.9rem; margin-top: 0.5rem;">Mendalami sanitasi data, proteksi endpoint API, dan standar keamanan OWASP Top 10.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="specs" class="specs">
+        <div class="specs-title">
+            <span class="mono" style="color: var(--text-dim);">Capabilities</span>
+            <h2 style="font-size: 3rem; font-weight: 800;">Technical Specs</h2>
+        </div>
+
+        <div class="specs-grid">
+            <!-- Frameworks & Logic -->
+            <div class="card">
+                <div class="card-head mono">Frameworks & Logic</div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">Laravel</span><span class="skill-lvl">Advanced</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-adv" data-width="95%"></div></div>
+                </div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">CodeIgniter</span><span class="skill-lvl">Intermediate</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-int" data-width="65%"></div></div>
+                </div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">Next.js / Express</span><span class="skill-lvl">Beginner</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-beg" data-width="30%"></div></div>
+                </div>
+            </div>
+
+            <!-- Core Languages -->
+            <div class="card">
+                <div class="card-head mono">Core Languages</div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">PHP / Python</span><span class="skill-lvl">Advanced - Int</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-adv" data-width="90%"></div></div>
+                </div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">JavaScript</span><span class="skill-lvl">Intermediate</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-int" data-width="60%"></div></div>
+                </div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">Kotlin / Go</span><span class="skill-lvl">Beginner</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-beg" data-width="35%"></div></div>
+                </div>
+            </div>
+
+            <!-- Storage & Systems -->
+            <div class="card">
+                <div class="card-head mono">Storage & Systems</div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">MySQL</span><span class="skill-lvl">Advanced</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-adv" data-width="95%"></div></div>
+                </div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">PostgreSQL</span><span class="skill-lvl">Intermediate</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-int" data-width="65%"></div></div>
+                </div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">MongoDB / Cloud</span><span class="skill-lvl">Beginner</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-beg" data-width="30%"></div></div>
+                </div>
+            </div>
+
+            <!-- API & Automation -->
+            <div class="card">
+                <div class="card-head mono">API & Automation</div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">REST API Design</span><span class="skill-lvl">Intermediate</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-int" data-width="70%"></div></div>
+                </div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">Postman Automation</span><span class="skill-lvl">Intermediate</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-int" data-width="65%"></div></div>
+                </div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">DevOps / Docker</span><span class="skill-lvl">Beginner</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-beg" data-width="25%"></div></div>
+                </div>
+            </div>
+
+            <!-- Future Explorations -->
+            <div class="card">
+                <div class="card-head mono">Future Tech</div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">AI / ML / DL</span><span class="skill-lvl">Beginner</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-beg" data-width="30%"></div></div>
+                </div>
+                <div class="row">
+                    <div class="row-meta"><span class="skill-name">IoT Integration</span><span class="skill-lvl">Beginner</span></div>
+                    <div class="bar-bg"><div class="bar-fill fill-beg" data-width="25%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer id="contact">
+    <div class="container">
+        <span class="mono" style="color: var(--accent);">Ready to collaborate</span>
+        <h2 style="font-size: 3.5rem; font-weight: 800; margin-top: 1rem;">Let's build securely.</h2>
+        <a href="mailto:hielmanabbrori@gmail.com" class="btn-mail">Kirim Email</a>
+        
+        <div class="socials">
+            <a href="https://github.com/jojixyz666">GITHUB</a>
+            <a href="instagram.com/hlmnnnn.a">INSTAGRAM</a>
+        </div>
+        <p class="mono" style="margin-top: 5rem; color: #333; font-size: 0.6rem;">© 2024 Joice Hielman Abbrori. Crafted with Code & Logic.</p>
+    </div>
+</footer>
+
+<script>
+    // Navbar Scroll Logic
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Intersection Observer untuk Animasi Progress Bar
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const fills = entry.target.querySelectorAll('.bar-fill');
+                fills.forEach(fill => {
+                    const targetWidth = fill.getAttribute('data-width');
+                    fill.style.width = targetWidth;
+                });
+                obs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.card').forEach(c => {
+        // Set awal 0 sebelum diobservasi
+        const fills = c.querySelectorAll('.bar-fill');
+        fills.forEach(f => f.style.width = '0');
+        obs.observe(c);
+    });
+</script>
+
+</body>
+</html>
+
